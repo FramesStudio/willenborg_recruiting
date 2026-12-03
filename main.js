@@ -10,8 +10,9 @@
   /* ---------- Konstanten zum Tunen ---------- */
   // Versand an bewerbung.php (schickt die Bewerbung per E-Mail an Beate Lamping, Einstellungen dort oben).
   var ENDPOINT = 'bewerbung.php';
-  // In der lokalen Vorschau (localhost, 127.0.0.1, Datei) wird nur simuliert. Mit ?echt im Link wird auch lokal gesendet.
-  var SIMULATE = location.protocol === 'file:' ||
+  // In der Vorschau (Datei, localhost, 127.0.0.1, GitHub Pages) wird nur simuliert, dort läuft kein PHP.
+  // Mit ?echt im Link wird lokal trotzdem an bewerbung.php gesendet.
+  var SIMULATE = location.protocol === 'file:' || /\.github\.io$/.test(location.hostname) ||
     (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]echt\b/.test(location.search));
   var SIMULATED_SEND_MS = 650;  // Dauer des simulierten Versands
   var LERP = 0.14;              // Glättung der Scroll-Werte (pro 60-Hz-Frame)

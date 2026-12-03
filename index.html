@@ -22,6 +22,11 @@
     h.classList.add('js');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     h.classList.add(reduce ? 'reduced' : 'motion');
+    // Vorschau auf GitHub Pages nicht von Suchmaschinen aufnehmen lassen (die echte Domain bleibt indexierbar)
+    if (/\.github\.io$/.test(location.hostname)) {
+      var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow';
+      document.head.appendChild(m);
+    }
   })(document.documentElement);
 </script>
 <link rel="stylesheet" href="styles.css">

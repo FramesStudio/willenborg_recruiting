@@ -21,6 +21,12 @@ Im Hero kannst du dich sofort bewerben, direkt auf der Seite in drei Klicks, und
 - **Chefs packen mit an:** Statt des unscharfen Besen-Fotos jetzt Dieter Willenborg mit der Trichterpistole an der Akustikdecke. Das Bild ist das schärfste Einzelbild aus `~/Downloads/MALWI_Akustikdecke.mov` (4K, bei 8,12 s), Datei `assets/poster/chef-akustikdecke.jpg`.
 - `assets/poster/team-pause.jpg` und `assets/poster/chef-besen.jpg` liegen noch im Ordner, werden aber nicht mehr geladen.
 
+## Vorschau auf GitHub
+
+- Repo: https://github.com/FramesStudio/willenborg_recruiting (öffentlich)
+- Vorschau zum Weiterschicken: https://framesstudio.github.io/willenborg_recruiting/
+- Auf der Vorschau wird der Versand nur simuliert (GitHub kann kein PHP), und sie wird nicht von Suchmaschinen aufgenommen. Beides gilt nur für github.io, auf der echten Domain läuft alles normal.
+
 ## So geht die Seite bei STRATO online
 
 1. Domain und ein Hosting-Paket **mit PHP** buchen (die reinen Domain-Pakete können kein PHP).
