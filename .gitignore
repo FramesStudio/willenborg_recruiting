@@ -1,0 +1,6 @@
+.DS_Store
+*.blend1
+__pycache__/
+
+# Niemals echte Zugangsdaten einchecken (z. B. eine lokale Kopie von bewerbung.php mit SMTP-Passwort)
+bewerbung.local.php

@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mal was Neues: Jobs bei Maler Willenborg in Dinklage</title>
+<meta name="description" content="Maler Willenborg aus Dinklage sucht Malerinnen und Maler, Quereinsteiger und Azubis. Bewirb dich in unter 20 Sekunden, ohne Anschreiben und ohne Lebenslauf.">
+<meta name="theme-color" content="#CF0162">
+<meta property="og:title" content="Mal was Neues: Jobs bei Maler Willenborg in Dinklage">
+<meta property="og:description" content="Bewirb dich in unter 20 Sekunden, ohne Anschreiben und ohne Lebenslauf.">
+<meta property="og:image" content="../assets/poster/team-kommt.jpg">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<!--
+  KONZEPT (ein Satz): Eine Farbrolle in Pink und Grün streicht die Seite Szene für Szene ein.
+  Videos werden beim Scrollen frisch aufgerollt, Ärgernisse kleben als Abklebeband darüber und
+  werden abgezogen, die Farbtonkarte fächert die Fakten auf, und zum Schluss rollen Pink und Grün
+  über die abgeschickte Bewerbung.
+  Motion-Vertrag: <html class="js motion"> (siehe Inline-Skript). Ohne "motion" ist alles statisch sichtbar.
+-->
+<script>
+  (function (d) {
+    var h = d.documentElement;
+    h.classList.add('js');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    h.classList.add(reduce ? 'reduced' : 'motion');
+  })(document);
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#formular">Direkt zur Schnellbewerbung</a>
+
+<!-- Scroll-Anzeige: Farbrolle (Desktop links, Handy oben) -->
+<div class="scrollpaint" aria-hidden="true">
+  <span class="scrollpaint-track"></span>
+  <span class="scrollpaint-fill"></span>
+  <svg class="scrollpaint-roller" viewBox="0 0 40 64"><use href="#i-roller"/></svg>
+</div>
+
+<header class="topbar" data-topbar>
+  <a class="brand" href="#top" aria-label="Maler Willenborg, zum Seitenanfang">
+    <img src="../assets/logo.png" alt="" width="40" height="40">
+    <span class="brand-text"><strong>Maler Willenborg</strong><span>Dinklage</span></span>
+  </a>
+  <a class="btn btn-pink btn-small" href="#formular" data-apply-link>Bewerben</a>
+</header>
+
+<main id="top">
+
+  <!-- 1 · HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-back" aria-hidden="true">
+      <video muted playsinline loop preload="none" poster="../assets/poster/chefin-bus.jpg" data-auto>
+        <source src="../assets/video/chefin-bus.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-media">
+      <video class="hero-video" autoplay muted playsinline loop preload="auto" poster="../assets/poster/team-kommt.jpg" data-auto data-hero aria-label="Das Team von Maler Willenborg läuft mit Eimern, Leiter und Material auf die Kamera zu">
+        <source src="../assets/video/team-kommt.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <span class="tape tape-corner tape-tl" aria-hidden="true"></span>
+      <span class="tape tape-corner tape-br" aria-hidden="true"></span>
+      <button class="vid-toggle" type="button" aria-label="Video pausieren" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    </div>
+    <div class="hero-cover" aria-hidden="true"><span class="paint-edge"></span></div>
+
+    <div class="hero-content">
+      <p class="kicker kicker-pill"><span class="dot"></span>Wir stellen ein · Dinklage</p>
+      <h1 id="hero-title" class="hero-title">
+        <span class="line"><span class="mark">Mal</span> was Neues.</span>
+        <span class="line sub">Dein Job bei Maler&nbsp;Willenborg.</span>
+      </h1>
+      <p class="hero-lead">Wir suchen Malerinnen und Maler, Quereinsteiger und Azubis. Bewirb dich in unter 20&nbsp;Sekunden, ohne Anschreiben und ohne Lebenslauf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-pink btn-big" href="#formular" data-apply-link data-hero-cta>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-watch"/></svg>
+          In 20 Sekunden bewerben
+        </a>
+        <a class="btn btn-ghost" href="#nervt">Erst mal umschauen</a>
+      </div>
+      <ul class="labels" aria-label="Das brauchst du nicht">
+        <li class="label-tape">Kein Anschreiben</li>
+        <li class="label-tape">Kein Lebenslauf</li>
+        <li class="label-tape">Nur Vorname und Handynummer</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 · WAS NERVT (Abklebeband wird abgezogen) -->
+  <section class="nervt dark" id="nervt" aria-labelledby="nervt-title">
+    <div class="wrap">
+      <header class="sec-head" data-in>
+        <p class="kicker">Kennst du das?</p>
+        <h2 id="nervt-title">Schluss mit dem, was <span class="mark">nervt</span>.</h2>
+        <p class="sec-lead only-motion">Scroll weiter, wir ziehen das Band ab.</p>
+      </header>
+
+      <ol class="peel-list">
+        <li class="peel" data-peel>
+          <div class="peel-card">
+            <p class="peel-quote"><s>„Das hast du schon wieder falsch gemacht!“</s></p>
+            <p class="peel-answer"><strong>Bei uns wird erklärt, nicht gebrüllt.</strong> Die Chefin steht selbst auf der Leiter und weiß, wie lange eine Decke dauert.</p>
+          </div>
+          <div class="peel-tape" aria-hidden="true"><span>„Das hast du schon wieder falsch gemacht!“</span></div>
+        </li>
+        <li class="peel" data-peel>
+          <div class="peel-card">
+            <p class="peel-quote"><s>„Bitte mit Anschreiben, Lebenslauf und Zeugnissen.“</s></p>
+            <p class="peel-answer"><strong>Bei uns reichen dein Vorname und deine Handynummer.</strong> Den Rest klären wir am Telefon.</p>
+          </div>
+          <div class="peel-tape" aria-hidden="true"><span>„Bitte mit Anschreiben, Lebenslauf und Zeugnissen.“</span></div>
+        </li>
+        <li class="peel" data-peel>
+          <div class="peel-card">
+            <p class="peel-quote"><s>„Freitag, halb drei? Da müssen wir noch mal raus.“</s></p>
+            <p class="peel-answer"><strong>Bei uns ist Feierabend planbar:</strong> <span class="ph">[PLATZHALTER: Arbeitszeiten, z.&nbsp;B. Mo–Do … bis … Uhr, Fr … bis … Uhr]</span>.</p>
+          </div>
+          <div class="peel-tape" aria-hidden="true"><span>„Freitag, halb drei? Da müssen wir noch mal raus.“</span></div>
+        </li>
+        <li class="peel" data-peel>
+          <div class="peel-card">
+            <p class="peel-quote"><s>„Pause? Mach mal schneller.“</s></p>
+            <p class="peel-answer"><strong>Bei uns wird in der Pause Karten gespielt.</strong> Auf Farbeimern, versteht sich.</p>
+          </div>
+          <div class="peel-tape" aria-hidden="true"><span>„Pause? Mach mal schneller.“</span></div>
+        </li>
+        <li class="peel" data-peel>
+          <div class="peel-card">
+            <p class="peel-quote"><s>„Wir melden uns.“ Und dann kommt nie wieder was.</s></p>
+            <p class="peel-answer"><strong>Bei uns bekommst du eine Antwort.</strong> Versprochen, <span class="ph">[PLATZHALTER: innerhalb von 48&nbsp;Stunden]</span>.</p>
+          </div>
+          <div class="peel-tape" aria-hidden="true"><span>„Wir melden uns.“ Und dann kommt nie wieder was.</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3 · SO SIEHT'S BEI UNS AUS (Szenen werden eingerollt) -->
+  <section class="scenes" id="einblick" aria-labelledby="scenes-title">
+    <div class="wrap">
+      <header class="sec-head" data-in>
+        <p class="kicker">Echte Baustellen, echtes Team</p>
+        <h2 id="scenes-title">So sieht’s bei uns <span class="mark">aus</span>.</h2>
+        <p class="sec-lead">Keine Stockfotos, keine Schauspieler. Das sind wir.</p>
+      </header>
+
+      <div class="scene-list">
+        <article class="scene">
+          <div class="roll" data-roll>
+            <video muted playsinline loop preload="none" poster="../assets/poster/anruehren.jpg" data-auto aria-label="Die Chefin rührt Material in einem gelben Eimer an">
+              <source src="../assets/video/anruehren.mp4" type="video/mp4">
+            </video>
+            <span class="paint-edge" aria-hidden="true"></span>
+            <button class="vid-toggle" type="button" aria-label="Video abspielen" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <div class="scene-text">
+            <span class="no" aria-hidden="true">01</span>
+            <p class="pill pill-pink">Anrühren</p>
+            <h3>Bevor’s losgeht, wird angerührt.</h3>
+            <p>Die Chefin macht das selbst.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="roll" data-roll>
+            <video muted playsinline loop preload="none" poster="../assets/poster/streichen-leiter.jpg" data-auto aria-label="Tina steht auf der Leiter und klebt ab, der Raum ist mit Folie abgedeckt">
+              <source src="../assets/video/streichen-leiter.mp4" type="video/mp4">
+            </video>
+            <span class="paint-edge" aria-hidden="true"></span>
+            <button class="vid-toggle" type="button" aria-label="Video abspielen" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <div class="scene-text">
+            <span class="no" aria-hidden="true">02</span>
+            <p class="pill pill-green">Abkleben</p>
+            <h3>Tina klebt ab, damit die Kante später sitzt.</h3>
+            <p>Sauber abdecken, dann streichen. So geht Handwerk.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="roll" data-roll>
+            <video muted playsinline loop preload="none" poster="../assets/poster/farbe-spritzen.jpg" data-auto aria-label="Ein Kollege spritzt eine Wand mit dem Airless-Gerät">
+              <source src="../assets/video/farbe-spritzen.mp4" type="video/mp4">
+            </video>
+            <span class="paint-edge" aria-hidden="true"></span>
+            <button class="vid-toggle" type="button" aria-label="Video abspielen" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <div class="scene-text">
+            <span class="no" aria-hidden="true">03</span>
+            <p class="pill pill-pink">Spritzen</p>
+            <h3>Große Flächen? Dann kommt das Airless-Gerät zum Einsatz.</h3>
+            <p>Pinsel und Rolle sind nur der Anfang.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="roll" data-roll>
+            <video muted playsinline loop preload="none" poster="../assets/poster/tapezieren.jpg" data-auto aria-label="Die Chefin tapeziert im Neubau">
+              <source src="../assets/video/tapezieren.mp4" type="video/mp4">
+            </video>
+            <span class="paint-edge" aria-hidden="true"></span>
+            <button class="vid-toggle" type="button" aria-label="Video abspielen" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <div class="scene-text">
+            <span class="no" aria-hidden="true">04</span>
+            <p class="pill pill-green">Tapezieren</p>
+            <h3>Tapezieren im Neubau.</h3>
+            <p>Bahn für Bahn, Stoß an Stoß.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="roll" data-roll>
+            <video muted playsinline loop preload="none" poster="../assets/poster/akustikdecke.jpg" data-auto aria-label="Die Chefin arbeitet auf der Leiter an der Decke, gelbes Abklebeband und Folie im Raum">
+              <source src="../assets/video/akustikdecke.mp4" type="video/mp4">
+            </video>
+            <span class="paint-edge" aria-hidden="true"></span>
+            <button class="vid-toggle" type="button" aria-label="Video abspielen" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <div class="scene-text">
+            <span class="no" aria-hidden="true">05</span>
+            <p class="pill pill-pink">Akustikdecke</p>
+            <h3>Auch über Kopf wird’s spannend.</h3>
+            <p>Zum Beispiel bei Akustikdecken und Akustikputz.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="roll" data-roll>
+            <video muted playsinline loop preload="none" poster="../assets/poster/team-pause.jpg" data-auto aria-label="Drei aus dem Team sitzen auf Farbeimern und spielen Karten">
+              <source src="../assets/video/team-pause.mp4" type="video/mp4">
+            </video>
+            <span class="paint-edge" aria-hidden="true"></span>
+            <button class="vid-toggle" type="button" aria-label="Video abspielen" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <div class="scene-text">
+            <span class="no" aria-hidden="true">06</span>
+            <p class="pill pill-green">Pause</p>
+            <h3>Pause ist Pause.</h3>
+            <p>Dann wird Karten gespielt.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="roll" data-roll>
+            <video muted playsinline loop preload="none" poster="../assets/poster/chef-besen.jpg" data-auto aria-label="Der Chef fegt mit dem Besen, der Bürohund liegt im Körbchen">
+              <source src="../assets/video/chef-besen.mp4" type="video/mp4">
+            </video>
+            <span class="paint-edge" aria-hidden="true"></span>
+            <button class="vid-toggle" type="button" aria-label="Video abspielen" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <div class="scene-text">
+            <span class="no" aria-hidden="true">07</span>
+            <p class="pill pill-pink">Aufräumen</p>
+            <h3>Am Ende fegt auch der Chef.</h3>
+            <p>Der Bürohund überwacht das aus seinem Körbchen.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="marquee" aria-label="Was du bei uns machst">
+      <p class="marquee-title">Was du bei uns machst</p>
+      <div class="marquee-track">
+        <ul class="marquee-row">
+          <li>Streichen</li><li>Abkleben und Abdecken</li><li>Spachteln</li><li>Schleifen</li><li>Tapezieren</li><li>Airless-Spritzen</li><li>Akustikdecken und Akustikputz</li><li>Bodenbeläge</li>
+        </ul>
+        <ul class="marquee-row" aria-hidden="true">
+          <li>Streichen</li><li>Abkleben und Abdecken</li><li>Spachteln</li><li>Schleifen</li><li>Tapezieren</li><li>Airless-Spritzen</li><li>Akustikdecken und Akustikputz</li><li>Bodenbeläge</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · DIE CHEFIN -->
+  <section class="boss" aria-labelledby="boss-title">
+    <div class="wrap boss-grid">
+      <div class="boss-media">
+        <div class="roll roll-main" data-roll>
+          <video muted playsinline loop preload="none" poster="../assets/poster/chefin-bus.jpg" data-auto aria-label="Die Chefin steht vor dem Firmenbus mit dem MW-Logo, die Hände in den Hüften">
+            <source src="../assets/video/chefin-bus.mp4" type="video/mp4">
+          </video>
+          <span class="paint-edge" aria-hidden="true"></span>
+          <button class="vid-toggle" type="button" aria-label="Video abspielen" data-vid-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+        </div>
+        <div class="boss-small" data-parallax="-0.08">
+          <img src="../assets/poster/mw-ruecken.jpg" alt="Rückenansicht eines Arbeitsshirts mit dem Aufdruck Maler Willenborg Dinklage" loading="lazy" width="720" height="1280">
+          <span class="tape tape-corner tape-tl" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="boss-text" data-in>
+        <p class="kicker">Chefsache</p>
+        <h2 id="boss-title">Hier steht die Chefin selbst auf der <span class="mark">Leiter</span>.</h2>
+        <p>Bei Maler Willenborg wird nicht nur vom Büro aus geplant. Die Chefin ist auf den Baustellen, packt mit an und erklärt selbst.</p>
+        <p>Im Team arbeiten Frauen und Männer Seite an Seite. Das ist bei uns ganz normal.</p>
+        <figure class="quote">
+          <blockquote><p>„<span class="ph">[PLATZHALTER: Zitat der Chefin, z.&nbsp;B. warum sie selbst mit anpackt]</span>“</p></blockquote>
+          <figcaption><span class="ph">[PLATZHALTER: Vorname Nachname]</span>, Chefin</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · BAUSTELLEN -->
+  <section class="site dark" aria-labelledby="site-title">
+    <div class="site-media" aria-hidden="true">
+      <video muted playsinline loop preload="none" poster="../assets/poster/baustelle.jpg" data-auto>
+        <source src="../assets/video/baustelle.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="wrap site-inner">
+      <div class="site-text" data-in>
+        <p class="kicker">Abwechslung</p>
+        <h2 id="site-title">Vom Wohnzimmer bis zum <span class="mark">Neubau</span>.</h2>
+        <p>Mal renovieren wir bei Privatkunden, mal sind wir auf einer Großbaustelle wie dem Neubau eines Altenheims in Essen (Oldenburg). Langweilig wird’s nicht.</p>
+        <p class="pill pill-light">Einsatzgebiet: <span class="ph">[PLATZHALTER: z.&nbsp;B. rund um Dinklage, max. … km]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · FARBTONKARTE -->
+  <section class="facts" id="fakten" aria-labelledby="facts-title">
+    <div class="wrap facts-grid">
+      <header class="sec-head" data-in>
+        <p class="kicker">Unsere Farbtonkarte</p>
+        <h2 id="facts-title">Das Wichtigste auf einen <span class="mark">Blick</span>.</h2>
+        <p class="sec-lead">Diese Angaben ergänzen wir gerade. Frag uns gern direkt.</p>
+      </header>
+      <div class="fan" data-fan>
+        <dl class="fan-list">
+          <div class="swatch" style="--i:0;--c:#CF0162;--t:#fff"><dt>Gehalt</dt><dd><span class="ph">[PLATZHALTER: z.&nbsp;B. Stundenlohn ab … € oder Gehaltsrahmen]</span></dd><span class="code" aria-hidden="true">MW 01</span></div>
+          <div class="swatch" style="--i:1;--c:#E0457F;--t:#1E2126"><dt>Arbeitszeit</dt><dd><span class="ph">[PLATZHALTER: z.&nbsp;B. Mo–Do … bis … Uhr, Fr bis … Uhr]</span></dd><span class="code" aria-hidden="true">MW 02</span></div>
+          <div class="swatch" style="--i:2;--c:#F3B7CF;--t:#1E2126"><dt>Urlaub</dt><dd><span class="ph">[PLATZHALTER: … Tage im Jahr]</span></dd><span class="code" aria-hidden="true">MW 03</span></div>
+          <div class="swatch" style="--i:3;--c:#EDE7DC;--t:#1E2126"><dt>Vertrag</dt><dd><span class="ph">[PLATZHALTER: z.&nbsp;B. unbefristet, Vollzeit oder Teilzeit]</span></dd><span class="code" aria-hidden="true">MW 04</span></div>
+          <div class="swatch" style="--i:4;--c:#A6DCC5;--t:#1E2126"><dt>Anfahrt</dt><dd><span class="ph">[PLATZHALTER: z.&nbsp;B. gemeinsame Fahrt im Firmenbus ab Betrieb]</span></dd><span class="code" aria-hidden="true">MW 05</span></div>
+          <div class="swatch" style="--i:5;--c:#3FB487;--t:#1E2126"><dt>Kleidung und Werkzeug</dt><dd><span class="ph">[PLATZHALTER: z.&nbsp;B. Arbeitskleidung und Werkzeug gestellt]</span></dd><span class="code" aria-hidden="true">MW 06</span></div>
+          <div class="swatch" style="--i:6;--c:#01804F;--t:#fff"><dt>Weiterbildung</dt><dd><span class="ph">[PLATZHALTER: z.&nbsp;B. Unterstützung beim Meister]</span></dd><span class="code" aria-hidden="true">MW 07</span></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · WEGE -->
+  <section class="ways" aria-labelledby="ways-title">
+    <div class="wrap">
+      <header class="sec-head" data-in>
+        <p class="kicker">Vier Wege zu uns</p>
+        <h2 id="ways-title">Welcher Weg passt zu <span class="mark">dir</span>?</h2>
+      </header>
+      <ul class="way-list">
+        <li class="way" style="--accent:var(--pink)">
+          <img src="../assets/poster/streichen-leiter.jpg" alt="" loading="lazy" width="720" height="1280">
+          <div class="way-body">
+            <h3>Malerin oder Maler</h3>
+            <p>Du hast gelernt und willst einen Betrieb, in dem deine Arbeit gesehen wird.</p>
+            <a class="btn btn-line" href="#formular" data-job="maler">Damit bewerben <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="way" style="--accent:var(--green)">
+          <img src="../assets/poster/farbe-spritzen.jpg" alt="" loading="lazy" width="720" height="1280">
+          <div class="way-body">
+            <h3>Quereinstieg oder Helfer</h3>
+            <p>Kein Gesellenbrief, aber zwei geschickte Hände? Dann lass uns reden.</p>
+            <a class="btn btn-line" href="#formular" data-job="quereinstieg">Damit bewerben <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="way" style="--accent:var(--pink)">
+          <img src="../assets/poster/team-pause.jpg" alt="" loading="lazy" width="720" height="1280">
+          <div class="way-body">
+            <h3>Ausbildung</h3>
+            <p>Schule bald fertig? Lerne ein Handwerk mit Zukunft in einem Team, das dich ernst nimmt.</p>
+            <a class="btn btn-line" href="#formular" data-job="ausbildung">Damit bewerben <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="way" style="--accent:var(--green)">
+          <img src="../assets/poster/tapezieren.jpg" alt="" loading="lazy" width="720" height="1280">
+          <div class="way-body">
+            <h3>Wiedereinstieg</h3>
+            <p>Länger raus gewesen? Kein Problem. Erfahrung verlernt man nicht.</p>
+            <a class="btn btn-line" href="#formular" data-job="wiedereinstieg">Damit bewerben <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8 · SCHNELLBEWERBUNG -->
+  <section class="apply dark" id="bewerben" aria-labelledby="apply-title" tabindex="-1">
+    <div class="wrap apply-grid">
+      <header class="sec-head apply-head" data-in>
+        <p class="kicker">Schnellbewerbung</p>
+        <h2 id="apply-title">Bewirb dich in unter <span class="mark">20&nbsp;Sekunden</span>.</h2>
+        <p class="sec-lead">Kein Anschreiben. Kein Lebenslauf. Drei kurze Schritte, dann rufen wir dich an.</p>
+
+      </header>
+
+      <div class="apply-card" id="formular" data-apply>
+        <div class="apply-top">
+          <div class="steps-bar" aria-hidden="true"><span class="steps-fill"></span></div>
+          <div class="apply-meta">
+            <p class="step-label" data-step-label aria-live="polite">Schritt 1 von 3</p>
+            <p class="watch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-watch"/></svg><span class="sr">Deine Zeit:</span> <span data-time>0,0</span>&nbsp;s</p>
+          </div>
+        </div>
+
+        <!-- Livegang: action und ENDPOINT in main.js auf den echten Empfänger setzen -->
+        <form class="quick" data-form action="#bewerben" method="post" novalidate>
+          <fieldset class="step is-active" data-step="1">
+            <legend>Was möchtest du machen?</legend>
+            <div class="tiles">
+              <label class="tile"><input type="radio" name="job" value="maler" required><span class="tile-box"><span class="tile-dot" aria-hidden="true"></span>Malerin / Maler</span></label>
+              <label class="tile"><input type="radio" name="job" value="quereinstieg"><span class="tile-box"><span class="tile-dot" aria-hidden="true"></span>Quereinstieg / Helfer</span></label>
+              <label class="tile"><input type="radio" name="job" value="ausbildung"><span class="tile-box"><span class="tile-dot" aria-hidden="true"></span>Ausbildung</span></label>
+              <label class="tile"><input type="radio" name="job" value="wiedereinstieg"><span class="tile-box"><span class="tile-dot" aria-hidden="true"></span>Wiedereinstieg</span></label>
+            </div>
+            <p class="err" data-err="job" role="alert"></p>
+            <button type="button" class="btn btn-next" data-next>Weiter</button>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend>Wie viel Erfahrung hast du?</legend>
+            <div class="tiles">
+              <label class="tile"><input type="radio" name="erfahrung" value="keine" required><span class="tile-box"><span class="tile-dot" aria-hidden="true"></span>Noch keine</span></label>
+              <label class="tile"><input type="radio" name="erfahrung" value="einige-jahre"><span class="tile-box"><span class="tile-dot" aria-hidden="true"></span>Ein paar Jahre</span></label>
+              <label class="tile"><input type="radio" name="erfahrung" value="viele-jahre"><span class="tile-box"><span class="tile-dot" aria-hidden="true"></span>Viele Jahre</span></label>
+            </div>
+            <p class="err" data-err="erfahrung" role="alert"></p>
+            <div class="step-nav">
+              <button type="button" class="btn btn-back" data-back>Zurück</button>
+              <button type="button" class="btn btn-next" data-next>Weiter</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend>Wie erreichen wir dich?</legend>
+            <div class="field">
+              <label for="f-name">Vorname</label>
+              <input id="f-name" name="vorname" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required aria-describedby="e-name">
+              <p class="err" id="e-name" data-err="vorname" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="f-tel">Handynummer</label>
+              <input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" required aria-describedby="e-tel">
+              <p class="err" id="e-tel" data-err="telefon" role="alert"></p>
+            </div>
+            <label class="check"><input type="checkbox" name="whatsapp" value="ja"><span class="check-box" aria-hidden="true"></span>Ich möchte lieber per WhatsApp kontaktiert werden.</label>
+            <p class="discreet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Dein jetziger Chef erfährt davon nichts.</p>
+            <button type="submit" class="btn btn-pink btn-big btn-submit" data-submit>Bewerbung abschicken</button>
+            <p class="err err-send" data-err="send" role="alert"></p>
+            <p class="privacy">Wir nutzen deine Angaben nur, um uns wegen deiner Bewerbung bei dir zu melden. Mehr dazu in unserer <a href="#rechtliches">Datenschutzerklärung</a>.</p>
+            <div class="step-nav step-nav-left">
+              <button type="button" class="btn btn-back" data-back>Zurück</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="success" data-success hidden tabindex="-1">
+          <div class="success-paint" aria-hidden="true"><span class="sp sp-pink"></span><span class="sp sp-green"></span></div>
+          <div class="success-body">
+            <svg class="success-check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33.5l9 9 18-20"/></svg>
+            <h3 data-success-title>Danke!</h3>
+            <p class="success-lead">Deine Bewerbung ist angekommen. Gebraucht hast du nur <strong data-success-time>–</strong>&nbsp;Sekunden.</p>
+            <p class="success-sub">So geht’s weiter:</p>
+            <ol class="next-steps">
+              <li><span>Wir melden uns <span class="ph">[PLATZHALTER: innerhalb von 48&nbsp;Stunden]</span> bei dir.</span></li>
+              <li><span>Kurzes Telefonat, ganz locker.</span></li>
+              <li><span>Du lernst uns im Betrieb oder auf der Baustelle kennen.</span></li>
+            </ol>
+            <a class="btn btn-line" href="#faq">Seite weiter ansehen</a>
+          </div>
+        </div>
+      </div>
+      <div class="direct">
+          <p>Lieber direkt?</p>
+          <!-- Livegang: als <a href="https://wa.me/49…"> bzw. <a href="tel:+49…"> umsetzen -->
+          <span class="direct-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp: <span class="ph">[PLATZHALTER: Nummer]</span></span>
+          <span class="direct-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Anrufen: <span class="ph">[PLATZHALTER: Telefonnummer]</span></span>
+        </div>
+    </div>
+  </section>
+
+  <!-- 9 · FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <header class="sec-head" data-in>
+        <p class="kicker">Noch Fragen?</p>
+        <h2 id="faq-title">Kurz und <span class="mark">ehrlich</span>.</h2>
+      </header>
+      <div class="faq-list">
+        <details>
+          <summary>Brauche ich wirklich keinen Lebenslauf?</summary>
+          <p>Nein. Vorname und Handynummer reichen. Alles Weitere besprechen wir am Telefon.</p>
+        </details>
+        <details>
+          <summary>Was passiert nach dem Absenden?</summary>
+          <p>Wir melden uns <span class="ph">[PLATZHALTER: innerhalb von 48&nbsp;Stunden]</span> bei dir. Danach lernen wir uns persönlich kennen.</p>
+        </details>
+        <details>
+          <summary>Erfährt mein jetziger Arbeitgeber davon?</summary>
+          <p>Nein. Deine Bewerbung bleibt bei uns.</p>
+        </details>
+        <details>
+          <summary>Mein Deutsch ist nicht perfekt. Ist das ein Problem?</summary>
+          <p>Nein. Wichtig ist, dass du mit anpacken willst. Den Rest klären wir im Gespräch.</p>
+        </details>
+        <details>
+          <summary>Geht auch Teilzeit?</summary>
+          <p><span class="ph">[PLATZHALTER: Antwort zu Teilzeit]</span></p>
+        </details>
+        <details>
+          <summary>Wo sind eure Baustellen?</summary>
+          <p>Rund um Dinklage, <span class="ph">[PLATZHALTER: Einsatzgebiet]</span>. Wir arbeiten für Privatkunden und auf Großbaustellen.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · ABSCHLUSS -->
+  <section class="final dark" aria-labelledby="final-title">
+    <div class="final-media" aria-hidden="true">
+      <video muted playsinline loop preload="none" poster="../assets/poster/mw-ruecken.jpg" data-auto>
+        <source src="../assets/video/mw-ruecken.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="wrap final-inner" data-in>
+      <h2 id="final-title">Na, Lust auf <span class="mark">was Neues</span>?</h2>
+      <p>20 Sekunden. Kein Papierkram. Dein neues Team wartet schon.</p>
+      <a class="btn btn-pink btn-big" href="#formular" data-apply-link>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-watch"/></svg>
+        Jetzt bewerben
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer dark" id="rechtliches">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="../assets/logo.png" alt="Logo von Maler Willenborg" width="72" height="72" loading="lazy">
+      <p><strong>Maler Willenborg</strong><br><span class="ph">[PLATZHALTER: Straße und Hausnummer]</span><br><span class="ph">[PLATZHALTER: PLZ]</span> Dinklage</p>
+    </div>
+    <div class="footer-contact">
+      <p>Telefon: <span class="ph">[PLATZHALTER]</span><br>E-Mail: <span class="ph">[PLATZHALTER]</span><br>malerwillenborg.de</p>
+    </div>
+    <nav class="footer-legal" aria-label="Rechtliches">
+      <!-- Livegang: auf die echten Seiten verlinken -->
+      <p><span class="legal-name">Impressum</span> <span class="ph">[PLATZHALTER: Link zum Impressum]</span></p>
+      <p><span class="legal-name">Datenschutz</span> <span class="ph">[PLATZHALTER: Link zur Datenschutzerklärung]</span></p>
+    </nav>
+  </div>
+</footer>
+
+<!-- Sticky-Button (Handy) -->
+<div class="sticky-cta" data-sticky>
+  <a class="btn btn-pink btn-big" href="#formular" data-apply-link tabindex="-1">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-watch"/></svg>
+    In 20 Sekunden bewerben
+  </a>
+</div>
+
+<!-- Icons & Grafiken -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-roll" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#8E0045"/>
+      <stop offset=".38" stop-color="#E8378A"/>
+      <stop offset=".62" stop-color="#CF0162"/>
+      <stop offset="1" stop-color="#7C003C"/>
+    </linearGradient>
+    <symbol id="i-roller" viewBox="0 0 40 64">
+      <rect x="2" y="2" width="22" height="34" rx="5" fill="url(#g-roll)"/>
+      <path d="M24 19h8v20H13v8" fill="none" stroke="#2B2F36" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="9" y="46" width="8" height="17" rx="4" fill="#2B2F36"/>
+    </symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l1.5-1.5"/></g></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8a1 1 0 000-1.6l-10-6.8C8.9 3.9 8 4.4 8 5.2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 19.5l1.3-3.8A8 8 0 1112 20a8 8 0 01-4-1z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 006 6l1.5-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/></symbol>
+  </defs>
+</svg>
+
+<script src="main.js" defer></script>
+</body>
+</html>
