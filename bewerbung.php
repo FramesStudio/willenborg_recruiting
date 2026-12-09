@@ -16,8 +16,8 @@ ini_set('display_errors', '0');   // Warnungen nie in die Antwort schreiben (JSO
 const EMPFAENGER    = 'beate-maler.willenborg@gmx.de';
 const ABSENDER_NAME = 'Jobseite Maler Willenborg';
 // Absender muss eine Adresse der eigenen Domain sein, sonst landen Mails im Spam oder werden abgelehnt.
-// Leer lassen = automatisch „bewerbung@<eigene-domain>“. Diese Adresse am besten bei STRATO als Postfach anlegen.
-const ABSENDER      = '';   // bei SMTP: dieselbe Adresse wie SMTP_USER
+// Bei STRATO vorhandenes Postfach der Domain (Rückläufer landen dort). Leer lassen = „bewerbung@<eigene-domain>“.
+const ABSENDER      = 'webmaster@jobs-willenborg.de';   // bei SMTP: dieselbe Adresse wie SMTP_USER
 // Optional: Versand über den STRATO-Mailserver statt PHP mail(). Nur nötig, falls Mails nicht ankommen.
 // Dann Zugangsdaten eines Postfachs der eigenen Domain eintragen (Benutzer = komplette E-Mail-Adresse).
 const SMTP_HOST     = 'smtp.strato.de';

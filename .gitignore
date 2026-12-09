@@ -7,3 +7,6 @@ bewerbung.local.php
 
 # Frühere Stände nur lokal (enthalten alte Kontaktdaten)
 version-*/
+
+# Upload-Paket für STRATO (wird aus den Projektdateien erzeugt)
+upload/
