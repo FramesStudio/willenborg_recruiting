@@ -1,6 +1,6 @@
 # Übergabe: Recruiting-Landingpage Maler Willenborg · Version 6
 
-Stand: 07.12.2026 · Frühere Stände: `version-1/` (mit Videos), `version-2/` (erste cleane Version), `version-3/` (Team-Karte im Hero), `version-4/` (illustrierte Hero-Szene), `version-5/` (Hero-Video mit lachendem Team).
+Stand: 10.12.2026 · Frühere Stände: `version-1/` (mit Videos), `version-2/` (erste cleane Version), `version-3/` (Team-Karte im Hero), `version-4/` (illustrierte Hero-Szene), `version-5/` (Hero-Video mit lachendem Team).
 
 ## Hauptidee in einem Satz
 
@@ -43,6 +43,17 @@ Auf der GitHub-Vorschau wird nicht wirklich verschickt, dieser Test geht nur auf
 - Repo: https://github.com/FramesStudio/willenborg_recruiting (öffentlich)
 - Vorschau zum Weiterschicken: https://framesstudio.github.io/willenborg_recruiting/
 - Auf der Vorschau wird der Versand nur simuliert (GitHub kann kein PHP), und sie wird nicht von Suchmaschinen aufgenommen. Beides gilt nur für github.io, auf der echten Domain läuft alles normal.
+
+## Live seit 10.12.2026: https://jobs-willenborg.de
+
+**STRATO (Paket „Hosting Plus“, Auftrag 10279580):**
+- Domain jobs-willenborg.de: Umleitung „Intern“ auf den Webspace-Ordner `/jobs-willenborg` (vorher Platzhalter).
+- SSL: inklusives, kostenfreies Zertifikat (Sectigo, gilt für jobs-willenborg.de und www, bis Juni 2027), „SSL erzwingen“ mit 301-Weiterleitung auf https aktiv.
+- E-Mail-DNS: SPF „Standard STRATO Mailserver“ (`v=spf1 redirect=_spf.strato.com`), DKIM-CNAMEs `strato-dkim-0002._domainkey` und `strato-dkim-0003._domainkey` → `….rzone.de`, DMARC von STRATO (`p=reject`) unverändert. Ohne SPF/DKIM hätte GMX die Bewerbungs-Mails wegen `p=reject` abgelehnt.
+- Absender der Bewerbungs-Mails: vorhandenes Postfach `webmaster@jobs-willenborg.de` (in `bewerbung.php`, `ABSENDER`).
+- Erste echte Testbewerbung „Test Livegang“ am 10.12. über die Live-Seite verschickt, Server hat den Versand bestätigt. Ankunft im GMX-Postfach bitte prüfen (auch Spam).
+
+**Seite aktualisieren:** Dateien ändern, dann `upload/jobs-willenborg-upload.zip` neu bauen (nur die Dateien aus der Seite, alle mit Rechten 644, siehe unten), im STRATO-Webspace im Ordner `/jobs-willenborg` hochladen, dort „Mehr → Entpacken“ (überschreibt), danach das ZIP wieder löschen. Wichtig: Dateien mit Rechten `-rw-------` liefert der Server nicht aus (403). Vor dem Packen `chmod 644` auf alle Dateien.
 
 ## So geht die Seite bei STRATO online
 
