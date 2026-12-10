@@ -10,3 +10,6 @@ version-*/
 
 # Upload-Paket für STRATO (wird aus den Projektdateien erzeugt)
 upload/
+
+# SMTP-Zugangsdaten (nur auf dem Server)
+zugangsdaten.php

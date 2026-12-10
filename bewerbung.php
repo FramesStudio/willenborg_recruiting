@@ -18,12 +18,11 @@ const ABSENDER_NAME = 'Jobseite Maler Willenborg';
 // Absender muss eine Adresse der eigenen Domain sein, sonst landen Mails im Spam oder werden abgelehnt.
 // Bei STRATO vorhandenes Postfach der Domain (Rückläufer landen dort). Leer lassen = „bewerbung@<eigene-domain>“.
 const ABSENDER      = 'webmaster@jobs-willenborg.de';   // bei SMTP: dieselbe Adresse wie SMTP_USER
-// Optional: Versand über den STRATO-Mailserver statt PHP mail(). Nur nötig, falls Mails nicht ankommen.
-// Dann Zugangsdaten eines Postfachs der eigenen Domain eintragen (Benutzer = komplette E-Mail-Adresse).
+// Versand über den STRATO-Mailserver mit Anmeldung (besser gegen Spam-Einstufung als PHP mail()).
+// Die Zugangsdaten stehen NICHT hier, sondern in zugangsdaten.php (Vorlage: zugangsdaten.beispiel.php).
+// Fehlt die Datei, wird mit PHP mail() verschickt. Klappt SMTP einmal nicht, ebenfalls.
 const SMTP_HOST     = 'smtp.strato.de';
 const SMTP_PORT     = 465;
-const SMTP_USER     = '';
-const SMTP_PASS     = '';
 const DANKE_SEITE   = 'danke.html';
 const MIN_DAUER_MS  = 1200;   // schneller füllt kein Mensch das Formular aus (nur bei JavaScript gemessen)
 const MAX_BYTES     = 8192;
@@ -192,13 +191,25 @@ $zeilen = [
 ];
 $text = implode("\r\n", $zeilen) . "\r\n";
 
-$absender = ABSENDER !== '' ? ABSENDER : (SMTP_USER !== '' ? SMTP_USER : 'bewerbung@' . $domain);
+// SMTP-Zugang aus zugangsdaten.php (liegt nur auf dem Server, nie im Repo)
+$smtp = ['user' => '', 'pass' => ''];
+if (is_file(__DIR__ . '/zugangsdaten.php')) {
+    $z = include __DIR__ . '/zugangsdaten.php';
+    if (is_array($z)) {
+        $smtp['user'] = (string)($z['smtp_benutzer'] ?? '');
+        $smtp['pass'] = (string)($z['smtp_passwort'] ?? '');
+    }
+}
+
+$absender = ABSENDER !== '' ? ABSENDER : ($smtp['user'] !== '' ? $smtp['user'] : 'bewerbung@' . $domain);
 $betreff  = 'Neue Bewerbung: ' . $vorname . ' (' . $job . ')';
 $betreffKodiert = '=?UTF-8?B?' . base64_encode($betreff) . '?=';
 $nameKodiert    = '=?UTF-8?B?' . base64_encode(ABSENDER_NAME) . '?=';
 
 $kopf = [
     'From'                      => $nameKodiert . ' <' . $absender . '>',
+    'Date'                      => date('r'),
+    'Message-ID'                => '<' . date('YmdHis') . '.' . bin2hex(random_bytes(8)) . '@' . ($domain !== '' ? $domain : 'localhost') . '>',
     'MIME-Version'              => '1.0',
     'Content-Type'              => 'text/plain; charset=UTF-8',
     'Content-Transfer-Encoding' => '8bit',
@@ -206,7 +217,7 @@ $kopf = [
 ];
 
 /** Versand per SMTP mit Anmeldung (SSL), ohne Zusatzbibliothek. */
-function smtp_senden(string $von, string $an, string $betreff, string $text, array $kopf): bool
+function smtp_senden(string $benutzer, string $passwort, string $von, string $an, string $betreff, string $text, array $kopf, string $helo): bool
 {
     $s = @stream_socket_client('ssl://' . SMTP_HOST . ':' . SMTP_PORT, $nr, $err, 15);
     if (!$s) {
@@ -233,13 +244,13 @@ function smtp_senden(string $von, string $an, string $betreff, string $text, arr
     foreach ($kopf as $k => $v) {
         $daten .= $k . ': ' . $v . "\r\n";
     }
-    $daten .= 'To: ' . $an . "\r\n" . 'Subject: ' . $betreff . "\r\n" . 'Date: ' . date('r') . "\r\n\r\n";
+    $daten .= 'To: ' . $an . "\r\n" . 'Subject: ' . $betreff . "\r\n\r\n";
     $daten .= preg_replace('/^\./m', '..', $text); // Punkt am Zeilenanfang verdoppeln (SMTP-Regel)
     $ok = $befehl('', [220])
-        && $befehl('EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'localhost'), [250])
+        && $befehl('EHLO ' . $helo, [250])
         && $befehl('AUTH LOGIN', [334])
-        && $befehl(base64_encode(SMTP_USER), [334])
-        && $befehl(base64_encode(SMTP_PASS), [235])
+        && $befehl(base64_encode($benutzer), [334])
+        && $befehl(base64_encode($passwort), [235])
         && $befehl('MAIL FROM:<' . $von . '>', [250])
         && $befehl('RCPT TO:<' . $an . '>', [250, 251])
         && $befehl('DATA', [354])
@@ -249,9 +260,14 @@ function smtp_senden(string $von, string $an, string $betreff, string $text, arr
     return $ok;
 }
 
-if (SMTP_USER !== '' && SMTP_PASS !== '') {
-    $ok = smtp_senden($absender, EMPFAENGER, $betreffKodiert, $text, $kopf);
-} else {
+$ok = false;
+if ($smtp['user'] !== '' && $smtp['pass'] !== '') {
+    $ok = smtp_senden($smtp['user'], $smtp['pass'], $absender, EMPFAENGER, $betreffKodiert, $text, $kopf, $domain !== '' ? $domain : 'localhost');
+    if (!$ok) {
+        error_log('Bewerbung: SMTP-Versand fehlgeschlagen, versuche PHP mail()');
+    }
+}
+if (!$ok) {
     $ok = mail(EMPFAENGER, $betreffKodiert, $text, $kopf, '-f' . $absender);
 }
 if (!$ok) {
